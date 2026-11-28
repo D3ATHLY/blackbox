@@ -2,7 +2,7 @@
  "titleId": "PPSA38500",
  "title": "Grand Theft Auto VI",
  "bytes": 216513692961,
- "generated": "2026-11-28T10:29:44Z",
+ "generated": "2026-11-28T18:58:25Z",
  "links": [
   {
    "provider": "viking",
@@ -10,7 +10,7 @@
    "bytes": 221028009318,
    "expires": 1795914494,
    "ok": true,
-   "checked_at": 1795861784.5955806
+   "checked_at": 1795892305.4279637
   },
   {
    "provider": "mocha",
@@ -18,8 +18,8 @@
    "bytes": 216513692961,
    "expires": 1795820650,
    "ok": false,
-   "checked_at": 1795861783.849174,
-   "dead_at": 1795861783.849174,
+   "checked_at": 1795892304.9201112,
+   "dead_at": 1795892304.9201112,
    "dead_reason": "HTTP 403"
   }
  ]
