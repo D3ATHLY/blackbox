@@ -1,13 +1,11 @@
 #!/usr/bin/env python3
-"""Copy MyLuxy/overdrive's published catalog into this tree's native/data.
+"""Copy a published catalog tree into this tree's native/data.
 
-The upstream repository is the single catalog source (CLAUDE.md): app/data/catalog.js holds one JSON
-entry per game, app/data/releases/<id>.json its download sources and app/data/pages/<id>.json its
-about text. Its nightly job writes them; this fetches the whole tree in one request (the tarball,
-not thousands of raw files) and replaces native/data with it, so the delta tool has something to
-diff against the shipped snapshot.
+Two sources: the upstream repository's app/data taken from its tarball (one request), or a folder on
+this machine - which is what the nightly job uses, after it has run the upstream import tools itself
+so the catalog no longer waits for someone else to publish.
 
-    python3 tools/sync-overdrive.py [--repo MyLuxy/overdrive] [--branch main] [--out .]
+    python3 tools/sync-overdrive.py [--repo MyLuxy/overdrive] [--branch main] [--from DIR] [--out .]
 """
 import argparse
 import io
@@ -31,42 +29,64 @@ def download(repo: str, branch: str) -> bytes:
         raise SystemExit(f'{url}: HTTP {error.code}')
 
 
+def copy_files(source_root: str, staging: str) -> int:
+    """app/data/** -> staging/**, keeping only what the app reads."""
+    copied = 0
+    for folder, _, names in os.walk(source_root):
+        for name in names:
+            if not name.endswith(('.js', '.json')):
+                continue
+            full = os.path.join(folder, name)
+            relative = os.path.relpath(full, source_root)
+            destination = os.path.join(staging, relative)
+            os.makedirs(os.path.dirname(destination), exist_ok=True)
+            shutil.copyfile(full, destination)
+            copied += 1
+    return copied
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     parser.add_argument('--repo', default='MyLuxy/overdrive')
     parser.add_argument('--branch', default='main')
+    parser.add_argument('--from', dest='source', help='a folder holding app/data, instead of the download')
     parser.add_argument('--out', default='.', help='the folder holding native/data')
     args = parser.parse_args()
-
-    archive = download(args.repo, args.branch)
-    print(f'{args.repo}@{args.branch}: {len(archive) / 1048576:.1f} MB')
 
     target = os.path.join(args.out, 'native', 'data')
     staging = target + '.incoming'
     shutil.rmtree(staging, ignore_errors=True)
     os.makedirs(staging)
 
-    copied = 0
-    with tarfile.open(fileobj=io.BytesIO(archive), mode='r:gz') as tar:
-        for member in tar:
-            # <root>/app/data/... - the root folder is the branch name with random suffixes.
-            parts = member.name.split('/')
-            if len(parts) < 4 or parts[1] != 'app' or parts[2] != 'data' or not member.isfile():
-                continue
-            relative = '/'.join(parts[3:])
-            if not relative.endswith(('.js', '.json')):
-                continue
-            destination = os.path.join(staging, relative)
-            os.makedirs(os.path.dirname(destination) or staging, exist_ok=True)
-            source = tar.extractfile(member)
-            if source is None:
-                continue
-            with open(destination, 'wb') as handle:
-                shutil.copyfileobj(source, handle)
-            copied += 1
+    if args.source:
+        if not os.path.isdir(args.source):
+            raise SystemExit(f'{args.source}: not a folder')
+        copied = copy_files(args.source, staging)
+        print(f'{args.source}: {copied} files')
+    else:
+        archive = download(args.repo, args.branch)
+        print(f'{args.repo}@{args.branch}: {len(archive) / 1048576:.1f} MB')
+        copied = 0
+        with tarfile.open(fileobj=io.BytesIO(archive), mode='r:gz') as tar:
+            for member in tar:
+                # <root>/app/data/... - the root folder is the branch name with random suffixes.
+                parts = member.name.split('/')
+                if len(parts) < 4 or parts[1] != 'app' or parts[2] != 'data' or not member.isfile():
+                    continue
+                relative = '/'.join(parts[3:])
+                if not relative.endswith(('.js', '.json')):
+                    continue
+                destination = os.path.join(staging, relative)
+                os.makedirs(os.path.dirname(destination) or staging, exist_ok=True)
+                source = tar.extractfile(member)
+                if source is None:
+                    continue
+                with open(destination, 'wb') as handle:
+                    shutil.copyfileobj(source, handle)
+                copied += 1
 
     if copied < 1000:
-        raise SystemExit(f'only {copied} files in the archive; refusing to replace native/data')
+        raise SystemExit(f'only {copied} files; refusing to replace native/data')
 
     # The bundled catalog keeps this app's two-line header; nothing else about the file is ours.
     catalog = os.path.join(staging, 'catalog.js')

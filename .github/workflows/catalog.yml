@@ -1,15 +1,19 @@
 name: catalog
 
-# Nightly: pull MyLuxy/overdrive's published catalog into native/data, write the difference against
-# the snapshot this repository carries (the one the installed build has), and publish it as
-# catalog-update.json on the "catalog" branch. The app reads that file once a launch and applies it
-# on the next one, so a game or a link reaches players without an app release.
+# Nightly, fully independent: clone MyLuxy/overdrive for its import tools, run them here against the
+# sites they read (Pegasus, SuperPSX) with the PlayStation Store/IGDB filling in new games, then write
+# the difference against the snapshot this repository carries (the one the installed build has) and
+# publish it as catalog-update.json on the "catalog" branch. The app reads that file once a launch and
+# applies it on the next one, so a game or a link reaches players without an app release.
 #
-# No secret is needed: the branch lives in this repository and GITHUB_TOKEN may push it.
+# Optional secrets: IGDB_CLIENT_ID / IGDB_CLIENT_SECRET. Without them the import still runs; new games
+# simply keep the metadata the sites carry (no IGDB art, score or tint).
+#
+# No secret is needed to publish: the branch lives in this repository and GITHUB_TOKEN may push it.
 
 on:
-  # 00:00 UTC is 03:00 in Türkiye (UTC+3), which is when this should land.
   schedule:
+    # 00:00 UTC is 03:00 in Türkiye (UTC+3).
     - cron: '0 0 * * *'
   workflow_dispatch:
 
@@ -27,7 +31,12 @@ defaults:
 jobs:
   update:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 120
+    env:
+      CACHES: ${{ runner.temp }}/catalog-caches
+      UPSTREAM: ${{ runner.temp }}/overdrive
+      IGDB_CLIENT_ID: ${{ secrets.IGDB_CLIENT_ID }}
+      IGDB_CLIENT_SECRET: ${{ secrets.IGDB_CLIENT_SECRET }}
     steps:
       - uses: actions/checkout@v4
 
@@ -35,8 +44,53 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Read the upstream catalog
-        run: python3 tools/sync-overdrive.py --out .
+      - name: Install Pillow (the new games' tint)
+        run: pip install --disable-pip-version-check pillow
+
+      - name: Clone the catalog source (its import tools and data)
+        run: git clone -q --depth 1 https://github.com/MyLuxy/overdrive.git "$UPSTREAM"
+
+      - name: Restore the caches
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/catalog-caches
+          key: catalog-caches-${{ github.run_id }}
+          restore-keys: catalog-caches-
+
+      - name: Read Pegasus
+        working-directory: ${{ env.UPSTREAM }}
+        run: python3 -P tools/import-pegasus.py fetch --cache "$CACHES/pegasus"
+
+      - name: Read SuperPSX
+        working-directory: ${{ env.UPSTREAM }}
+        run: python3 -P tools/import-superpsx.py crawl --scope all --incremental --cache "$CACHES/superpsx"
+
+      - name: Import what changed
+        working-directory: ${{ env.UPSTREAM }}
+        run: |
+          python3 -P tools/import-pegasus.py import --new --write --cache "$CACHES/pegasus" | sed '/^  new:/d'
+          python3 -P tools/import-superpsx.py import --scope catalog --new --write --cache "$CACHES/superpsx" \
+            | sed '/twin of\|shown again/d'
+
+      - name: Fill in the new games
+        if: env.IGDB_CLIENT_ID != ''
+        working-directory: ${{ env.UPSTREAM }}
+        run: python3 -P tools/enrich-catalog.py --since HEAD --write --cache "$CACHES/enrich" | sed '/looked up/d'
+
+      - name: Mark the VR games
+        if: env.IGDB_CLIENT_ID != ''
+        working-directory: ${{ env.UPSTREAM }}
+        run: python3 -P tools/vr-games.py --write --cache "$CACHES/enrich"
+
+      - name: Save the caches
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/catalog-caches
+          key: catalog-caches-${{ github.run_id }}
+
+      - name: Bring it into native/data
+        run: python3 tools/sync-overdrive.py --from "$UPSTREAM/app/data" --out .
 
       - name: Write the delta
         id: delta
