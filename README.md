@@ -21,22 +21,32 @@ BlackBox is a homebrew storefront and download manager developed for PS5 console
 
 * **Latest Release:** [Download Here](https://github.com/D3ATHLY/blackbox/releases/latest)
 * ** BlackBox Store on PS5 - Download Games Directly on PS5 13.60 or lower: https://www.youtube.com/watch?v=zv95tDxkwPM
-* **Installation Instructions:** *Please refer directly to the [latest release page](https://github.com/D3ATHLY/blackbox/releases/latest) for the official step-by-step `.elf` / `.ffpkg` installation procedures provided by the developer.*
+* **Installation Instructions:** *Please refer directly to the [latest release page](https://github.com/D3ATHLY/blackbox/releases/latest) for the official step-by-step `.elf` / `.exfat` installation procedures provided by the developer.*
 
 ---
 
 ### 🎮 Step-by-Step Installation
 
-* **Delete the Old File:** Manually delete the old **PPSA11453.ffpkg** file located inside the `/data/homebrew` directory.
+* **Delete the Old File:** Manually delete the old **BlackBox.exfat** file located inside the `/data/homebrew` directory.
 * **Uninstall Old Version:** Completely delete/uninstall the **older version of BlackBox** from your console.
 * **Download the Latest Version:** Get the updated file from the official [BlackBox Latest Release Page] https://github.com/D3ATHLY/blackbox/releases/latest
-* **Transfer the New File:** Copy the newly downloaded **PPSA11453.ffpkg** file into the `/data/homebrew` folder.
+* **Transfer the New File:** Copy the newly downloaded **BlackBox.exfat** file into the `/data/homebrew` folder.
 * **Trigger the Installation:** Use **shadowmount** to trigger and install the newly placed `.exfat` file.
 * **Reboot if Needed:** If you still encounter warnings or errors, restart your console and try again.
 
-> ⚠️ **CRITICAL WARNING:** **NEVER use Payload Manager** during this process! The `blackbox.elf` file is embedded inside `PPSA11453.ffpkg` and updates automatically. Do NOT load `blackbox.elf` manually via payload manager.
+> ⚠️ **CRITICAL WARNING:** **NEVER use Payload Manager** during this process! The `blackbox.elf` file is embedded inside `BlackBox.exfat` and updates automatically. Do NOT load `blackbox.elf` manually via payload manager.
 
 ---
+
+## Star History
+
+<a href="https://www.star-history.com/?repos=d3athly%2Fblackbox&type=date&legend=top-left">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=d3athly/blackbox&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=d3athly/blackbox&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=d3athly/blackbox&type=date&legend=top-left" />
+ </picture>
+</a>
 
 
 ## Disclaimer and Terms of Use
@@ -58,7 +68,7 @@ BlackBox is a homebrew storefront and download manager developed for PS5 console
 | `updates/payloads.json` | Application's own update information (version, SHA-256) | Developer |
 | `updates/tv-app.json` | TV application update information | Developer |
 | `catalog/` directory | Game metadata (title, cover, format, size) | Compiled from third-party sources |
-| Release assets | `blackbox.elf`, `PPSA11453.ffpkg` (own compilation) | Developer |
+| Release assets | `blackbox.elf`, `BlackBox.exfat` (own compilation) | Developer |
 
 * **Note:** Users should not download and directly use any files from this repository; the application operates via its own update mechanism. 
 * Game files (FFPFSC, PKG, etc.) are never published or hosted in this repository.
