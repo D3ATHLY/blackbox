@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// generate-spsx.mjs — crawl superpsx.com PS5 games into a catalog JSON (spsx.json).
+// generate-spsx.mjs - crawl superpsx.com PS5 games into a catalog JSON (spsx.json).
 // Local test tool; touches no live feed, no worker, no console.
 //
 // Pipeline:
@@ -8,6 +8,9 @@
 //                                  dll-* download page links
 //   3. each dll-* page         -> version blocks (titleId + region) and file blocks
 //                                  (format, note, host links)
+//   4. MoCha links             -> resolve superpsx.com/go/mocha/<slug> redirect to
+//                                  mocha.my/share/<token> and attach the share's real
+//                                  file name and size from api.mocha.my
 // Output uses the catalog `packages` schema the worker merges by titleId.
 //
 // Usage:
@@ -25,6 +28,8 @@ const UA =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36";
 const PW_TAG = "(pw: SuperPSX)";
 const TITLE_ID_RE = /^[A-Z]{4}\d{5}$/;
+const MOCHA_GO_RE = /^https?:\/\/(?:www\.)?superpsx\.com\/go\/mocha\/[A-Za-z0-9_-]+\/?(?:[?#].*)?$/i;
+const MOCHA_SHARE_RE = /^https?:\/\/mocha\.my\/share\/([A-Za-z0-9_-]+)\/?(?:[?#].*)?$/i;
 
 const args = process.argv.slice(2);
 const getArg = (name, dflt) => {
@@ -51,6 +56,115 @@ async function fetchHtml(url) {
     }
     throw new Error(`HTTP ${res.status} ${url}`);
   }
+}
+
+// --- MoCha link enrichment ----------------------------------------------------------------
+// A dll page links to superpsx.com/go/mocha/<slug>, which answers 302 to mocha.my/share/<token>.
+// The share API names the real file (originalName) and its exact size (fileSize): the app uses
+// both for the format, the capture check and the catalog's size. Resolution is cached by source
+// URL; any failure leaves the original link in place, because the app also understands the raw
+// superpsx.com/go/mocha address and captures the file in the console browser.
+const mochaCache = new Map();
+
+async function resolveMochaShare(shareUrl, token) {
+  const apiUrl = `https://api.mocha.my/api/shares/${encodeURIComponent(token)}`;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    let res;
+    try {
+      res = await fetch(apiUrl, {
+        headers: { "User-Agent": UA, Accept: "application/json" },
+      });
+    } catch (e) {
+      if (attempt < 2) {
+        await sleep(800 * (attempt + 1));
+        continue;
+      }
+      log(`mocha metadata failed (${token}): ${e.message}`);
+      break;
+    }
+    if (res.ok) {
+      try {
+        const data = await res.json();
+        const share = data?.share;
+        const fileName =
+          typeof share?.originalName === "string" ? share.originalName.trim() : "";
+        const sizeBytes = Number(share?.fileSize);
+        return {
+          url: shareUrl,
+          ...(fileName ? { fileName } : {}),
+          ...(Number.isSafeInteger(sizeBytes) && sizeBytes > 0 ? { sizeBytes } : {}),
+        };
+      } catch (e) {
+        log(`mocha metadata unreadable (${token}): ${e.message}`);
+        break;
+      }
+    }
+    if ((res.status === 429 || res.status >= 500) && attempt < 2) {
+      await sleep(1000 * (attempt + 2));
+      continue;
+    }
+    if (res.status !== 404 && res.status !== 410) log(`mocha metadata HTTP ${res.status} (${token})`);
+    break;
+  }
+  return { url: shareUrl };
+}
+
+async function resolveMochaRedirect(url) {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    let res;
+    try {
+      res = await fetch(url, {
+        redirect: "manual",
+        headers: { "User-Agent": UA, "Accept-Language": "en-US,en;q=0.9" },
+      });
+    } catch (e) {
+      if (attempt < 2) {
+        await sleep(800 * (attempt + 1));
+        continue;
+      }
+      log(`mocha redirect failed (${url}): ${e.message}`);
+      return null;
+    }
+    const location = res.headers.get("location");
+    if (res.status >= 300 && res.status < 400 && location) {
+      let target;
+      try {
+        target = new URL(location, url).href;
+      } catch {
+        target = location;
+      }
+      const share = MOCHA_SHARE_RE.exec(target);
+      if (share) return { shareUrl: `https://mocha.my/share/${share[1]}`, token: share[1] };
+      log(`mocha redirect went elsewhere (${url}): ${target.slice(0, 120)}`);
+      return null;
+    }
+    if ((res.status === 429 || res.status >= 500) && attempt < 2) {
+      await sleep(1000 * (attempt + 2));
+      continue;
+    }
+    log(`mocha redirect HTTP ${res.status} (${url})`);
+    return null;
+  }
+  return null;
+}
+
+async function enrichLink(link) {
+  const url = link?.url;
+  if (!url || !MOCHA_GO_RE.test(url) && !MOCHA_SHARE_RE.test(url)) return link;
+  let pending = mochaCache.get(url);
+  if (!pending) {
+    pending = (async () => {
+      const direct = MOCHA_SHARE_RE.exec(url);
+      const target = direct
+        ? { shareUrl: `https://mocha.my/share/${direct[1]}`, token: direct[1] }
+        : await resolveMochaRedirect(url);
+      if (!target) return { url };
+      if (!direct) await sleep(120);
+      return await resolveMochaShare(target.shareUrl, target.token);
+    })();
+    mochaCache.set(url, pending);
+  }
+  return { ...link, ...(await pending) };
 }
 
 const decode = (s) =>
@@ -139,7 +253,7 @@ function parseDll(html) {
       /class="spsx-ver-t"[^>]*>([\s\S]*?)<\/[a-z0-9]+>/.exec(body)?.[1] || ""
     );
     const idMatch = /([A-Z]{4}\d{5})/.exec(verTitle);
-    const regionMatch = /[-–]\s*([A-Z]{2,4})\b/.exec(verTitle);
+    const regionMatch = /[--]\s*([A-Z]{2,4})\b/.exec(verTitle);
     const titleId = idMatch ? idMatch[1] : "";
     const region = regionMatch ? regionMatch[1] : "";
     const links = [];
@@ -204,6 +318,7 @@ async function main() {
         await sleep(DELAY);
         for (const v of parseDll(dllHtml)) {
           if (!TITLE_ID_RE.test(v.titleId)) continue;
+          const links = await Promise.all(v.links.map(enrichLink));
           let pkg = packages.get(v.titleId);
           if (!pkg) {
             pkg = {
@@ -221,7 +336,7 @@ async function main() {
             };
             packages.set(v.titleId, pkg);
           }
-          for (const link of v.links) {
+          for (const link of links) {
             if (!pkg.downloadLinks.some((l) => l.url === link.url)) {
               pkg.downloadLinks.push(link);
               added++;
@@ -258,4 +373,4 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   });
 }
 
-export { crawlListing, parsePost, parseDll, fetchHtml, decode, TITLE_ID_RE };
+export { enrichLink };
