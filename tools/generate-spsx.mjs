@@ -228,12 +228,17 @@ async function main() {
     }
     await sleep(DELAY);
   }
+  // packages.values() is in site listing order (first-appearance).
+  // siteRank = position in that order, so the app can reproduce superpsx.com's
+  // listing order exactly (the site's sort is editorial, not date-based).
+  const packagesArr = [...packages.values()];
+  packagesArr.forEach((p, i) => { p.siteRank = i; });
   const out = {
     schemaVersion: 1,
     revision: 1,
     generatedAt: new Date().toISOString(),
     source: { id: "superpsx", name: "SuperPSX", url: BASE },
-    packages: [...packages.values()],
+    packages: packagesArr,
   };
   writeFileSync(OUT, JSON.stringify(out, null, 2));
   log(`wrote ${OUT}: ${out.packages.length} packages, ${out.packages.reduce((s, p) => s + p.downloadLinks.length, 0)} links`);
