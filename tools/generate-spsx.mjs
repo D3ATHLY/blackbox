@@ -4,7 +4,8 @@
 //
 // Pipeline:
 //   1. category listing pages  -> post url, title, poster
-//   2. each game post          -> description, modified date, dll-* download page links
+//   2. each game post          -> description, release + updated dates,
+//                                  dll-* download page links
 //   3. each dll-* page         -> version blocks (titleId + region) and file blocks
 //                                  (format, note, host links)
 // Output uses the catalog `packages` schema the worker merges by titleId.
@@ -110,6 +111,8 @@ function parsePost(html) {
   ).slice(0, 400);
   const modified =
     /<meta property="article:modified_time" content="([^"]*)"/.exec(html)?.[1] || "";
+  const published =
+    /<meta property="article:published_time" content="([^"]*)"/.exec(html)?.[1] || "";
   // dll pages appear as "dll-<slug>" and also as "dll<slug>" (no hyphen, e.g. dllsh2ps5)
   const dllLinks = [
     ...new Set(
@@ -118,7 +121,7 @@ function parsePost(html) {
       )
     ),
   ];
-  return { desc, modified, dllLinks };
+  return { desc, modified, published, dllLinks };
 }
 
 // --- step 3: dll download page -------------------------------------------------------------
@@ -194,7 +197,7 @@ async function main() {
     n++;
     try {
       const postHtml = await fetchHtml(post.url);
-      const { desc, modified, dllLinks } = parsePost(postHtml);
+      const { desc, modified, published, dllLinks } = parsePost(postHtml);
       let added = 0;
       for (const dllUrl of dllLinks) {
         const dllHtml = await fetchHtml(dllUrl);
@@ -209,7 +212,11 @@ async function main() {
               category: "game",
               posterUrl: post.poster,
               description: desc,
-              createdAt: (modified || "").slice(0, 10),
+              releaseDate: (published || "").slice(0, 10),
+              updatedAt: (modified || "").slice(0, 10),
+              // effective date: the site's "Updated" date when the post was
+              // ever updated, otherwise its release date
+              createdAt: (modified || published || "").slice(0, 10),
               downloadLinks: [],
             };
             packages.set(v.titleId, pkg);
@@ -229,8 +236,8 @@ async function main() {
     await sleep(DELAY);
   }
   // packages.values() is in site listing order (first-appearance).
-  // siteRank = position in that order, so the app can reproduce superpsx.com's
-  // listing order exactly (the site's sort is editorial, not date-based).
+  // siteRank = position in that order; the app uses it only as a tie-breaker
+  // for same-date entries, so equal dates keep superpsx.com's listing order.
   const packagesArr = [...packages.values()];
   packagesArr.forEach((p, i) => { p.siteRank = i; });
   const out = {
