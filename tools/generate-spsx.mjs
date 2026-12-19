@@ -108,7 +108,8 @@ async function fetchHtml(url) {
       headers: { "User-Agent": UA, "Accept-Language": "en-US,en;q=0.9" },
     });
     if (res.ok) return await res.text();
-    if ((res.status === 429 || res.status >= 500) && attempt < 3) {
+    // 403 is retried too: Cloudflare's datacenter-IP block is often per-request, not per-IP.
+    if ((res.status === 403 || res.status === 429 || res.status >= 500) && attempt < 5) {
       await sleep(DELAY * (attempt + 2));
       continue;
     }
@@ -157,7 +158,7 @@ async function resolveMochaShare(shareUrl, token) {
         break;
       }
     }
-    if ((res.status === 429 || res.status >= 500) && attempt < 2) {
+    if ((res.status === 403 || res.status === 429 || res.status >= 500) && attempt < 2) {
       await sleep(1000 * (attempt + 2));
       continue;
     }
@@ -196,7 +197,7 @@ async function resolveMochaRedirect(url) {
       log(`mocha redirect went elsewhere (${url}): ${target.slice(0, 120)}`);
       return null;
     }
-    if ((res.status === 429 || res.status >= 500) && attempt < 2) {
+    if ((res.status === 403 || res.status === 429 || res.status >= 500) && attempt < 2) {
       await sleep(1000 * (attempt + 2));
       continue;
     }
