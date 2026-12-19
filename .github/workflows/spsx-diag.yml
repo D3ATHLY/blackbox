@@ -1,0 +1,24 @@
+name: spsx-diag
+on: workflow_dispatch
+jobs:
+  diag:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Diag
+        continue-on-error: true
+        env:
+          UA: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36
+        run: |
+          echo "IP: $(curl -sS --max-time 20 https://api.ipify.org || echo '?')"
+          node -e "fetch('https://www.superpsx.com/wp-json/wp/v2/posts?per_page=1',{headers:{'user-agent':process.env.UA}}).then(r=>console.log('node REST:',r.status)).catch(e=>console.log('node REST err:',e.message))"
+          curl -sS --max-time 30 -A "$UA" -o /dev/null -w "curl REST: %{http_code}\n" "https://www.superpsx.com/wp-json/wp/v2/posts?per_page=1" || echo "curl REST exit $?"
+          python3 -c "
+import urllib.request, os
+req = urllib.request.Request('https://www.superpsx.com/wp-json/wp/v2/posts?per_page=1', headers={'User-Agent': os.environ['UA']})
+try:
+    r = urllib.request.urlopen(req, timeout=30); print('py REST:', r.status)
+except Exception as e: print('py REST err:', e)
+"
+          node -e "fetch('https://www.superpsx.com/category/ps5/ps5-games-latest/',{headers:{'user-agent':process.env.UA}}).then(r=>console.log('node HTML:',r.status)).catch(e=>console.log('node HTML err:',e.message))"
+          curl -sS --max-time 30 -A "$UA" -o /dev/null -w "curl HTML: %{http_code}\n" "https://www.superpsx.com/category/ps5/ps5-games-latest/" || echo "curl HTML exit $?"
