@@ -19,6 +19,7 @@
 // Politeness: normal browser UA, fixed delay, backoff on 429/5xx, stop on repeated
 // failure. robots.txt disallowed paths (/wp-json/, /search/) are never used.
 
+import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
@@ -44,9 +45,66 @@ const OUT = getArg("out", "spsx.json");
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// Cloudflare answers 403 to node's undici TLS fingerprint from datacenter IPs
+// (e.g. GitHub Actions runners) while curl with the same UA passes. httpFetch
+// tries native fetch first; the first 403 or transport error switches the whole
+// run to curl. SPSX_FORCE_CURL=1 exercises the curl path locally.
+let curlBlocked = process.env.SPSX_FORCE_CURL === "1";
+
+function curlResponse(status, headersObj, body) {
+  const lower = {};
+  for (const [k, v] of Object.entries(headersObj)) lower[k.toLowerCase()] = v ?? "";
+  return {
+    ok: status >= 200 && status < 300,
+    status,
+    headers: { get: (n) => lower[String(n).toLowerCase()] ?? null },
+    text: async () => body,
+    json: async () => JSON.parse(body),
+  };
+}
+
+function curlFetch(url, init = {}) {
+  const headers = init.headers ?? {};
+  const args = ["-sS", "--max-time", "60", "-A", headers["User-Agent"] ?? UA];
+  for (const [k, v] of Object.entries(headers)) {
+    if (k.toLowerCase() === "user-agent") continue;
+    args.push("-H", `${k}: ${v}`);
+  }
+  if (init.redirect === "manual") {
+    const out = execFileSync("curl", [...args, "-i", url], {
+      encoding: "utf8",
+      maxBuffer: 64 * 1024 * 1024,
+    });
+    const head = out.split(/\r?\n\r?\n/)[0] ?? "";
+    const sm = /^HTTP\/[\d.]+ (\d+)/.exec(head);
+    const lm = /^location:\s*([^\r\n]+)/im.exec(head);
+    return curlResponse(sm ? Number(sm[1]) : 0, { location: lm ? lm[1].trim() : "" }, "");
+  }
+  const out = execFileSync("curl", [...args, "-w", "\n__HTTP__%{http_code}", url], {
+    encoding: "utf8",
+    maxBuffer: 128 * 1024 * 1024,
+  });
+  const i = out.lastIndexOf("\n__HTTP__");
+  const status = i >= 0 ? Number(out.slice(i + "\n__HTTP__".length)) : 0;
+  return curlResponse(status, {}, i >= 0 ? out.slice(0, i) : out);
+}
+
+async function httpFetch(url, init) {
+  if (!curlBlocked) {
+    try {
+      const res = await fetch(url, init);
+      if (res.status !== 403) return res;
+      curlBlocked = true;
+    } catch {
+      curlBlocked = true;
+    }
+  }
+  return curlFetch(url, init);
+}
+
 async function fetchHtml(url) {
   for (let attempt = 0; ; attempt++) {
-    const res = await fetch(url, {
+    const res = await httpFetch(url, {
       headers: { "User-Agent": UA, "Accept-Language": "en-US,en;q=0.9" },
     });
     if (res.ok) return await res.text();
@@ -71,7 +129,7 @@ async function resolveMochaShare(shareUrl, token) {
   for (let attempt = 0; attempt < 3; attempt++) {
     let res;
     try {
-      res = await fetch(apiUrl, {
+      res = await httpFetch(apiUrl, {
         headers: { "User-Agent": UA, Accept: "application/json" },
       });
     } catch (e) {
@@ -113,7 +171,7 @@ async function resolveMochaRedirect(url) {
   for (let attempt = 0; attempt < 3; attempt++) {
     let res;
     try {
-      res = await fetch(url, {
+      res = await httpFetch(url, {
         redirect: "manual",
         headers: { "User-Agent": UA, "Accept-Language": "en-US,en;q=0.9" },
       });
