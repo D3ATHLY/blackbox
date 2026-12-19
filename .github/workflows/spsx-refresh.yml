@@ -8,11 +8,20 @@ name: spsx-refresh
 # Safety: the crawler uses a browser User-Agent, waits ~1.3 s between pages and backs off on
 # 429/5xx. A failed or suspiciously small crawl never publishes; a crawl with fewer packages than
 # the committed catalog is discarded so the list never regresses.
+#
+# Cloudflare sometimes 403s GitHub runner IPs (varies per IP), so the crawler falls back to curl
+# on 403, retries 403 like 429/5xx, and the retry job re-dispatches up to 3 more times on failure
+# (each re-dispatch gets a fresh runner IP).
 
 on:
   schedule:
     - cron: '0 9,21 * * *'
   workflow_dispatch:
+    inputs:
+      attempt:
+        description: 'Retry attempt number (0 = first attempt)'
+        required: false
+        default: '0'
 
 permissions:
   contents: write
@@ -35,6 +44,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+
+      - name: Probe network
+        continue-on-error: true
+        env:
+          UA: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36
+        run: |
+          echo "runner IP: $(curl -sS --max-time 20 https://api.ipify.org || echo '?')"
+          curl -sS --max-time 30 -A "$UA" -o /dev/null -w "curl home: %{http_code}\n" "https://www.superpsx.com/" || echo "curl home exit $?"
+          curl -sS --max-time 30 -A "$UA" -o /dev/null -w "curl category: %{http_code}\n" "https://www.superpsx.com/category/ps5/ps5-games-latest/" || echo "curl category exit $?"
+          node -e "fetch('https://www.superpsx.com/category/ps5/ps5-games-latest/',{headers:{'user-agent':process.env.UA}}).then(r=>console.log('node category:',r.status)).catch(e=>console.log('node err:',e.message))"
 
       - name: Crawl SuperPSX
         run: node tools/generate-spsx.mjs --out "$RUNNER_TEMP/spsx-new.json"
@@ -76,3 +95,24 @@ jobs:
               commit -q -m "spsx: refresh SuperPSX catalog"
           git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:main
           echo "published catalog/spsx.json"
+
+  retry:
+    if: failure()
+    needs: refresh
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Re-dispatch on failure
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ATTEMPT: ${{ github.event.inputs.attempt || '0' }}
+        run: |
+          echo "refresh failed (attempt $ATTEMPT)"
+          if [ "$ATTEMPT" -lt 3 ]; then
+            gh workflow run spsx-refresh.yml -R "${{ github.repository }}" -f "attempt=$((ATTEMPT + 1))"
+            echo "re-dispatched (attempt $((ATTEMPT + 1)))"
+          else
+            echo "no more retries"
+          fi
