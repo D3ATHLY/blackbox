@@ -1,0 +1,1767 @@
+{
+  "name": "D3ATHLY Game Catalog (@_ssbattalion)",
+  "packages": [
+    {
+      "titleId": "PPSA21734",
+      "title": "PPSA21734-STALKER-Shadow-of-Chornobyl",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA21734_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "STALKER Shadow of Chornobyl.ffpfsc",
+          "url": "https://archive.org/download/PPSA21734-STALKER-Shadow-of-Chornobyl/PPSA21734%20-%20STALKER%20Shadow%20of%20Chornobyl.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA21733",
+      "title": "PPSA21733-STALKER-Clear-Sky",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA21733_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "STALKER Clear Sky.ffpfsc",
+          "url": "https://archive.org/download/PPSA21733-STALKER-Clear-Sky/PPSA21733%20-%20STALKER%20Clear%20Sky.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA21732",
+      "title": "PPSA21732-STALKER-Call-of-Prypiat",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA21732_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "STALKER Call of Prypiat.ffpfsc",
+          "url": "https://archive.org/download/PPSA21732-STALKER-Call-of-Prypiat/PPSA21732%20-%20STALKER%20Call%20of%20Prypiat.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA12507",
+      "title": "PPSA12507-Synapse",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA12507_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA12507 Synapse (01.002.000).ffpfsc",
+          "url": "https://archive.org/download/PPSA12507-Synapse/PPSA12507%20Synapse%20%2801.002.000%29.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA03524",
+      "title": "PPSA03524-Grand-Theft-Auto-San-Andreas",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA03524_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "Grand Theft Auto San Andreas.ffpfsc",
+          "url": "https://archive.org/download/PPSA03524-Grand-Theft-Auto-San-Andreas/PPSA03524%20-%20Grand%20Theft%20Auto%20San%20Andreas.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA06092",
+      "title": "PPSA06092-WRC",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA06092_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "WRC.ffpfsc",
+          "url": "https://archive.org/download/PPSA06092-WRC/PPSA06092%20-%20WRC.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA03530",
+      "title": "PPSA03530-GTAVC",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA03530_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA03530 GTAVC.ffpfsc",
+          "url": "https://archive.org/download/PPSA03530-GTAVC/PPSA03530%20GTAVC.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA10528",
+      "title": "PPSA10528-Prince-of-Persia",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA10528_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA10528 Prince of Persia.ffpfsc",
+          "url": "https://archive.org/download/PPSA10528-Prince-of-Persia/PPSA10528%20Prince%20of%20Persia.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA04288",
+      "title": "PPSA04288-Resident.Evil2.Remake",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA04288_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA04288 Resident.Evil2.Remake.ffpfsc",
+          "url": "https://archive.org/download/PPSA04288-Resident.Evil2.Remake/PPSA04288%20Resident.Evil2.Remake.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA03527",
+      "title": "PPSA03527-GTA3",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA03527_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA03527 GTA3.ffpfsc",
+          "url": "https://archive.org/download/PPSA03527-GTA3/PPSA03527%20GTA3.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA32457",
+      "title": "PPSA32457-Ys-X",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA32457_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA32457 Ys X.ffpfsc",
+          "url": "https://archive.org/download/PPSA32457-Ys-X/PPSA32457%20Ys%20X.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA17525",
+      "title": "PPSA17525-Gears-of-War-Reloaded",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA17525_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA17525 Gears of War Reloaded.ffpfsc",
+          "url": "https://archive.org/download/PPSA17525-Gears-of-War-Reloaded/PPSA17525%20Gears%20of%20War%20Reloaded.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA02259",
+      "title": "PPSA02259_Odd",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA02259_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA02259_Odd.ffpfsc",
+          "url": "https://archive.org/download/PPSA02259_Odd/PPSA02259_Odd.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA06084",
+      "title": "PPSA06084_Superliminal",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA06084_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA06084_Superliminal.ffpfsc",
+          "url": "https://archive.org/download/PPSA06084_Superliminal/PPSA06084_Superliminal.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA01628",
+      "title": "PPSA01628-COD.COLDWAR",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA01628_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA01628 COD.COLDWAR.ffpfsc",
+          "url": "https://archive.org/download/PPSA01628-COD.COLDWAR/PPSA01628%20COD.COLDWAR.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA28329",
+      "title": "PPSA28329-RoboCop-Rogue-City-Unfinished-Business",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA28329_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "RoboCop Rogue City Unfinished Business.ffpfsc",
+          "url": "https://archive.org/download/PPSA28329-RoboCop-Rogue-City-Unfinished-Business/PPSA28329%20-%20RoboCop%20Rogue%20City%20Unfinished%20Business.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA24157",
+      "title": "PPSA24157-My-First-Gran-Turismo",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA24157_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "My First Gran Turismo.ffpfsc",
+          "url": "https://archive.org/download/PPSA24157-My-First-Gran-Turismo/PPSA24157%20-%20My%20First%20Gran%20Turismo.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA19359",
+      "title": "PPSA19359-FATALFURY",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA19359_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "All_3DLCs_realromhunter - FATAL FURY.rar",
+          "url": "https://archive.org/download/PPSA19359-FATALFURY/All_3DLCs_realromhunter%20-%20FATAL%20FURY.rar"
+        },
+        {
+          "name": "FATAL FURY.ffpfsc",
+          "url": "https://archive.org/download/PPSA19359-FATALFURY/PPSA19359%20-%20FATAL%20FURY.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA14501",
+      "title": "PPSA14501-Brothers-A-Tale-of-Two-Sons-Remake",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA14501_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "Brothers A Tale of Two Sons Remake.ffpfsc",
+          "url": "https://archive.org/download/PPSA14501-Brothers-A-Tale-of-Two-Sons-Remake/PPSA14501%20-%20Brothers%20A%20Tale%20of%20Two%20Sons%20Remake.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA01494",
+      "title": "PPSA01494-Borderlands4",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA01494_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "ALL DLC - [PPSA01494].rar",
+          "url": "https://archive.org/download/PPSA01494-Borderlands4/ALL%20DLC%20-%20%5BPPSA01494%5D.rar"
+        },
+        {
+          "name": "PPSA01494 Borderlands4 (01.003.001).ffpfsc",
+          "url": "https://archive.org/download/PPSA01494-Borderlands4/PPSA01494%20Borderlands4%20%2801.003.001%29.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA31977",
+      "title": "PPSA31977-Darksiders-Warmastered-Edition",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA31977_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "Darksiders Warmastered Edition.ffpfsc",
+          "url": "https://archive.org/download/PPSA31977-Darksiders-Warmastered-Edition/PPSA31977%20-%20Darksiders%20Warmastered%20Edition.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA09519",
+      "title": "PPSA09519-WUCHANG",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA09519_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "WUCHANG Fallen Feathers.ffpfsc",
+          "url": "https://archive.org/download/PPSA09519-WUCHANG/PPSA09519%20-%20WUCHANG%20Fallen%20Feathers.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA07570",
+      "title": "PPSA07570-MK1",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA07570_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "All_30DLCs_Psykzhack.rar",
+          "url": "https://archive.org/download/PPSA07570-MK1/All_30DLCs_Psykzhack.rar"
+        },
+        {
+          "name": "MK1.ffpfsc",
+          "url": "https://archive.org/download/PPSA07570-MK1/MK1.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA09165",
+      "title": "PPSA09165-Rez-Infinite",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA09165_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA09165 Rez Infinite (01.008.000).ffpfsc",
+          "url": "https://archive.org/download/PPSA09165-Rez-Infinite/PPSA09165%20Rez%20Infinite%20%2801.008.000%29.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA15368",
+      "title": "PPSA15368-Contra",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA15368_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA15368 Contra.ffpfsc",
+          "url": "https://archive.org/download/PPSA15368-Contra/PPSA15368%20Contra.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA13794",
+      "title": "PPSA13794_Phantom_Breaker",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA13794_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA13794_Phantom_Breaker.ffpfsc",
+          "url": "https://archive.org/download/PPSA13794_Phantom_Breaker/PPSA13794_Phantom_Breaker.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA24478",
+      "title": "PPSA24478-Like-A-Dragon-Pirate-Yakuza-in-Hawaii",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA24478_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "Like A Dragon Pirate Yakuza in Hawaii.ffpfsc",
+          "url": "https://archive.org/download/PPSA24478-Like-A-Dragon-Pirate-Yakuza-in-Hawaii/PPSA24478%20-%20Like%20A%20Dragon%20Pirate%20Yakuza%20in%20Hawaii.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA24096",
+      "title": "PPSA24096-Cronos-The-New-Dawn",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA24096_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "Cronos The New Dawn.ffpfsc",
+          "url": "https://archive.org/download/PPSA24096-Cronos-The-New-Dawn/PPSA24096%20-%20Cronos%20The%20New%20Dawn.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA03952",
+      "title": "PPSA03952_RE3R_CE",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA03952_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA03952_RE3R_CE.ffpfsc",
+          "url": "https://archive.org/download/PPSA03952_RE3R_CE/PPSA03952_RE3R_CE.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA08597",
+      "title": "PPSA08597-scars-above",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA08597_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA08597 scars above.ffpfsc",
+          "url": "https://archive.org/download/PPSA08597-scars-above/PPSA08597%20scars%20above.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA04029",
+      "title": "PPSA04029-Cyberpunk-2077",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA04029_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA04029 Cyberpunk 2077.ffpfsc",
+          "url": "https://archive.org/download/PPSA04029-Cyberpunk-2077/PPSA04029%20Cyberpunk%202077.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA24191",
+      "title": "PPSA24191-Monster-Hunter-Wilds",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA24191_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA24191 Monster Hunter Wilds.ffpfsc",
+          "url": "https://archive.org/download/PPSA24191-Monster-Hunter-Wilds/PPSA24191%20Monster%20Hunter%20Wilds.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA26528",
+      "title": "Code-Violet-PPSA26528",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA26528_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "Code Violet 01.028 PPSA26528.ffpfsc",
+          "url": "https://archive.org/download/Code-Violet-PPSA26528/Code%20Violet%2001.028%20PPSA26528.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA10621",
+      "title": "PPSA10621-Lies-of-P",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA10621_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA10621 Lies of P.ffpfsc",
+          "url": "https://archive.org/download/PPSA10621-Lies-of-P/PPSA10621%20Lies%20of%20P.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA07411",
+      "title": "PPSA07411-RE4",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA07411_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA07411 RE4.ffpfsc",
+          "url": "https://archive.org/download/PPSA07411-RE4/PPSA07411%20RE4.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA28068",
+      "title": "PPSA28068-Mortal-Kombat-Legacy-Kollection",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA28068_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "Mortal Kombat Legacy Kollection.ffpfsc",
+          "url": "https://archive.org/download/PPSA28068-Mortal-Kombat-Legacy-Kollection/PPSA28068%20-%20Mortal%20Kombat%20Legacy%20Kollection.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA17905",
+      "title": "PPSA17905-Horizon-Forbidden-West",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA17905_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "Horizon Forbidden West.ffpfsc",
+          "url": "https://archive.org/download/PPSA17905-Horizon-Forbidden-West/PPSA17905%20-%20Horizon%20Forbidden%20West.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA24662",
+      "title": "PPSA24662-F1-25",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA24662_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA24662 F1 25 (01.018.000).ffpfsc",
+          "url": "https://archive.org/download/PPSA24662-F1-25/PPSA24662%20F1%2025%20%2801.018.000%29.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA01462",
+      "title": "PPSA01462-Borderlands-3",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA01462_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "Borderlands 3.ffpfsc",
+          "url": "https://archive.org/download/PPSA01462-Borderlands-3/PPSA01462%20-%20Borderlands%203.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA03174",
+      "title": "PPSA03174-Astria-Ascending",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA03174_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA03174 Astria Ascending (01.000.000).ffpfsc",
+          "url": "https://archive.org/download/PPSA03174-Astria-Ascending/PPSA03174%20Astria%20Ascending%20%2801.000.000%29.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA04339",
+      "title": "PPSA04339-Nickelodeon-Kart-Racers-3-Slime-Speedway",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA04339_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "Nickelodeon Kart Racers 3 Slime Speedway DLC.rar",
+          "url": "https://archive.org/download/PPSA04339-Nickelodeon-Kart-Racers-3-Slime-Speedway/Nickelodeon%20Kart%20Racers%203%20Slime%20Speedway%20DLC.rar"
+        },
+        {
+          "name": "PPSA04339 Nickelodeon Kart Racers 3 Slime Speedway.ffpfsc",
+          "url": "https://archive.org/download/PPSA04339-Nickelodeon-Kart-Racers-3-Slime-Speedway/PPSA04339%20Nickelodeon%20Kart%20Racers%203%20Slime%20Speedway.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA02279",
+      "title": "PPSA02279-Nickelodeon-All-Star-Brawl",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA02279_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "Nickelodeon All-Star Brawl.ffpfsc",
+          "url": "https://archive.org/download/PPSA02279-Nickelodeon-All-Star-Brawl/PPSA02279%20-%20Nickelodeon%20All-Star%20Brawl.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "Saros",
+      "title": "Saros-4.xx",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/Saros_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "Saros - 4.xx.ffpfsc",
+          "url": "https://archive.org/download/Saros-4.xx/Saros%20-%204.xx.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA01716",
+      "title": "PPSA01716-NfS-Unbound",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA01716_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA01716 Need for Speed Unbound (01.000.027).ffpfsc",
+          "url": "https://archive.org/download/PPSA01716-NfS-Unbound/PPSA01716%20Need%20for%20Speed%20Unbound%20%2801.000.027%29.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA06255",
+      "title": "PPSA06255-Biomutant",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA06255_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "Biomutant.ffpfsc",
+          "url": "https://archive.org/download/PPSA06255-Biomutant/PPSA06255%20-%20Biomutant.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA30568",
+      "title": "PPSA30568-Invincible-VS",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA30568_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA30568 Invincible VS (01.000.000).ffpfsc",
+          "url": "https://archive.org/download/PPSA30568-Invincible-VS/PPSA30568%20Invincible%20VS%20%2801.000.000%29.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA05991",
+      "title": "PPSA05991-Cygni-All-Guns-Blazing",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA05991_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA05991 Cygni All Guns Blazing.ffpfsc",
+          "url": "https://archive.org/download/PPSA05991-Cygni-All-Guns-Blazing/PPSA05991%20Cygni%20All%20Guns%20Blazing.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA01687",
+      "title": "PPSA01687-Call-of-Duty-Vanguard",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA01687_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA01687 Call of Duty Vanguard (01.026.000).ffpfsc",
+          "url": "https://archive.org/download/PPSA01687-Call-of-Duty-Vanguard/PPSA01687%20Call%20of%20Duty%20Vanguard%20%2801.026.000%29.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA06568",
+      "title": "PPSA06568-SAO-Fractured-Daydream",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA06568_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA06568 Sword Art Online Fractured Daydream.ffpfsc",
+          "url": "https://archive.org/download/PPSA06568-SAO-Fractured-Daydream/PPSA06568%20Sword%20Art%20Online%20Fractured%20Daydream.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA07421",
+      "title": "PPSA07421-FateSamurai-Remnant",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA07421_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA07421 FateSamurai Remnant (01.302.000).ffpfsc",
+          "url": "https://archive.org/download/PPSA07421-FateSamurai-Remnant/PPSA07421%20FateSamurai%20Remnant%20%2801.302.000%29.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA15209",
+      "title": "PPSA15209-SPY-X-ANYA-Operation-Memories",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA15209_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA15209 SPY X ANYA Operation Memories.ffpfsc",
+          "url": "https://archive.org/download/PPSA15209-SPY-X-ANYA-Operation-Memories/PPSA15209%20SPY%20X%20ANYA%20Operation%20Memories.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA01500",
+      "title": "PPSA01500-Watchdogs-Legion",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA01500_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "Watchdogs Legion.ffpfsc",
+          "url": "https://archive.org/download/PPSA01500-Watchdogs-Legion/PPSA01500%20-%20Watchdogs%20Legion.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA20800",
+      "title": "PPSA20800-Metaphor-ReFantazio",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA20800_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA20800 Metaphor ReFantazio.ffpfsc",
+          "url": "https://archive.org/download/PPSA20800-Metaphor-ReFantazio/PPSA20800%20Metaphor%20ReFantazio.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA17597",
+      "title": "PPSA17597-Sonic-X-Shadow-Generations",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA17597_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA17597 Sonic X Shadow Generations.ffpfsc",
+          "url": "https://archive.org/download/PPSA17597-Sonic-X-Shadow-Generations/PPSA17597%20Sonic%20X%20Shadow%20Generations.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA09259",
+      "title": "PPSA09259-Hell-is-Us",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA09259_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA09259 Hell is Us.ffpfsc",
+          "url": "https://archive.org/download/PPSA09259-Hell-is-Us/PPSA09259%20Hell%20is%20Us.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA28209",
+      "title": "PPSA28209-MindsEye",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA28209_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA28209 MindsEye.ffpfsc",
+          "url": "https://archive.org/download/PPSA28209-MindsEye/PPSA28209%20MindsEye.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA22102",
+      "title": "PPSA22102",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA22102_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA22102 Squirrel With A Gun.ffpfsc",
+          "url": "https://archive.org/download/PPSA22102/PPSA22102%20Squirrel%20With%20A%20Gun.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA16738",
+      "title": "PPSA16738",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA16738_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "Transformers Galactic Trials.ffpfsc",
+          "url": "https://archive.org/download/PPSA16738/PPSA16738%20-%20Transformers%20Galactic%20Trials.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA24191",
+      "title": "PPSA24191",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA24191_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA24191 Monster Hunter Wilds.ffpfsc",
+          "url": "https://archive.org/download/PPSA24191/PPSA24191%20Monster%20Hunter%20Wilds.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA18010",
+      "title": "PPSA18010",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA18010_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "Tony Hawks Pro Skater 3 + 4.ffpfsc",
+          "url": "https://archive.org/download/PPSA18010/PPSA18010%20-%20Tony%20Hawks%20Pro%20Skater%203%20%2B%204.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA21704",
+      "title": "PPSA21704",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA21704_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA21704 Kingdom Come Deliverance 2.ffpfsc",
+          "url": "https://archive.org/download/PPSA21704/PPSA21704%20Kingdom%20Come%20Deliverance%202.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA01337",
+      "title": "PPSA01337 Ghostwire Tokyo",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA01337_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA01337 Ghostwire Tokyo.ffpfsc",
+          "url": "https://archive.org/download/PPSA01337/PPSA01337%20Ghostwire%20Tokyo.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA06955",
+      "title": "PPSA06955 Granblue Fantasy Relink ( 01.003.002)",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA06955_00/image?w=800&h=800",
+      "description": "PPSA06955 Granblue Fantasy Relink ( 01.003.002)",
+      "downloadLinks": [
+        {
+          "name": "PPSA06955 Granblue Fantasy Relink (01.003.002).ffpfsc",
+          "url": "https://archive.org/download/ppsa-06955-granblue-fantasy-relink-01.003.002/PPSA06955%20Granblue%20Fantasy%20Relink%20%2801.003.002%29.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA01337",
+      "title": "PPSA01337 Ghostwire Tokyo",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA01337_00/image?w=800&h=800",
+      "description": "PPSA01337 Ghostwire Tokyo",
+      "downloadLinks": [
+        {
+          "name": "PPSA01337 Ghostwire Tokyo.ffpfsc",
+          "url": "https://archive.org/download/ppsa-01337-ghostwire-tokyo/PPSA01337%20Ghostwire%20Tokyo.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA05132",
+      "title": "PPSA05132 Sifu",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA05132_00/image?w=800&h=800",
+      "description": "PPSA05132 - Sifu",
+      "downloadLinks": [
+        {
+          "name": "PPSA05132 sifu.ffpfsc",
+          "url": "https://archive.org/download/ppsa-05132-sifu/PPSA05132%20sifu.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA01532",
+      "title": "PPSA01532 AC Valhalla",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA01532_00/image?w=800&h=800",
+      "description": "PPSA01532",
+      "downloadLinks": [
+        {
+          "name": "AC Valhalla.ffpfsc",
+          "url": "https://archive.org/download/ppsa-01532-ac-valhalla/PPSA01532%20-%20AC%20Valhalla.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA14299",
+      "title": "PPSA14299 Mafia The Old Country",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA14299_00/image?w=800&h=800",
+      "description": "PPSA14299 Mafia The Old Country + DLC",
+      "downloadLinks": [
+        {
+          "name": "Mafia.The.Old.Country DLC.rar",
+          "url": "https://archive.org/download/ppsa-14299-mafia-the-old-country/Mafia.The.Old.Country%20DLC.rar"
+        },
+        {
+          "name": "PPSA14299 Mafia The Old Country.ffpfsc",
+          "url": "https://archive.org/download/ppsa-14299-mafia-the-old-country/PPSA14299%20Mafia%20The%20Old%20Country.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA05347",
+      "title": "PPSA 05347 Record Of Lodoss War Deedlit In Wonder Labyrinth ( 01.000.001)",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA05347_00/image?w=800&h=800",
+      "description": "Record Of Lodoss War Deedlit In Wonder Labyrinth",
+      "downloadLinks": [
+        {
+          "name": "PPSA05347 Record of Lodoss War -Deedlit in Wonder Labyrinth (01.000.001).ffpfsc",
+          "url": "https://archive.org/download/ppsa-05347-record-of-lodoss-war-deedlit-in-wonder-labyrinth-01.000.001/PPSA05347%20Record%20of%20Lodoss%20War%20-Deedlit%20in%20Wonder%20Labyrinth%20%2801.000.001%29.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA19534",
+      "title": "PPSA19534_Battlefield_6",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA19534_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA19534_Battlefield_6.ffpfsc",
+          "url": "https://archive.org/download/PPSA19534_Battlefield_6/PPSA19534%20Battlefield%206%20%2801.000.016%29.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA19990",
+      "title": "PPSA19990_Tales_of_Graces_f",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA19990_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA19990_Tales_of_Graces_f.ffpfsc",
+          "url": "https://archive.org/download/PPSA19990_Tales_of_Graces_f/PPSA19990_Tales_of_Graces_f.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA09790",
+      "title": "PPSA09790_DRAGON_BALL_FighterZ",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA09790_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA09790_DRAGON_BALL_FighterZ.ffpfsc",
+          "url": "https://archive.org/download/PPSA09790_DRAGON_BALL_FighterZ/PPSA09790_DRAGON_BALL_FighterZ.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA09384",
+      "title": "PPSA09384_The_Caligula_Effect_Overdose",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA09384_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA09384_The_Caligula_Effect_Overdose.ffpfsc",
+          "url": "https://archive.org/download/PPSA09384_The_Caligula_Effect_Overdose/PPSA09384_The_Caligula_Effect_Overdose.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA08102",
+      "title": "PPSA08102_Outer_Wilds",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA08102_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA08102_Outer_Wilds.ffpfsc",
+          "url": "https://archive.org/download/PPSA08102_Outer_Wilds/PPSA08102_Outer_Wilds.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA03984",
+      "title": "PPSA03984_Forspoken",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA03984_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA03984_Forspoken.ffpfsc",
+          "url": "https://archive.org/download/PPSA03984_Forspoken/PPSA03984_Forspoken.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA32557",
+      "title": "PPSA32557_MotoGP_26",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA32557_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA32557_MotoGP_26.ffpfsc",
+          "url": "https://archive.org/download/PPSA32557_MotoGP_26/PPSA32557_MotoGP_26.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA06981",
+      "title": "PPSA06981_Naruto_X_Boruto_Ultimate_Ninja",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA06981_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA06981_Naruto_X_Boruto_Ultimate_Ninja.ffpfsc",
+          "url": "https://archive.org/download/PPSA06981_Naruto_X_Boruto_Ultimate_Ninja/PPSA06981_Naruto_X_Boruto_Ultimate_Ninja.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA02395",
+      "title": "PPSA02395_Metro_Exodus",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA02395_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA02395_Metro_Exodus.ffpfsc",
+          "url": "https://archive.org/download/PPSA02395_Metro_Exodus/PPSA02395_Metro_Exodus.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA04220",
+      "title": "PPSA04220_JoJo",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA04220_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA04220_JoJo.ffpfsc",
+          "url": "https://archive.org/download/PPSA04220_JoJo/PPSA04220_JoJo.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA27366",
+      "title": "PPSA27366_AI_LIMIT",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA27366_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA27366_AI_LIMIT.ffpfsc",
+          "url": "https://archive.org/download/PPSA27366_AI_LIMIT/PPSA27366_AI_LIMIT.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA04132",
+      "title": "PPSA04132_Samurai_Maiden",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA04132_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA04132_Samurai_Maiden.ffpfsc",
+          "url": "https://archive.org/download/PPSA04132_Samurai_Maiden/PPSA04132_Samurai_Maiden.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA02113",
+      "title": "PPSA02113_Werewolf_The_Apocalypse",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA02113_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA02113_Werewolf_The_Apocalypse.ffpfsc",
+          "url": "https://archive.org/download/PPSA02113_Werewolf_The_Apocalypse/PPSA02113_Werewolf_The_Apocalypse.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA14002",
+      "title": "PPSA14002_Baldurs_Gate_3",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA14002_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA14002_Baldurs_Gate_3.ffpfsc",
+          "url": "https://archive.org/download/PPSA14002_Baldurs_Gate_3/PPSA14002_Baldurs_Gate_3.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA15645",
+      "title": "PPSA15645_Castlevania_Dominus_Collection",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA15645_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA15645_Castlevania_Dominus_Collection.ffpfsc",
+          "url": "https://archive.org/download/PPSA15645_Castlevania_Dominus_Collection/PPSA15645_Castlevania_Dominus_Collection.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA21904",
+      "title": "PPSA21904_Once_Upon_A_Katamari",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA21904_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA21904_Once_Upon_A_Katamari.ffpfsc",
+          "url": "https://archive.org/download/PPSA21904_Once_Upon_A_Katamari/PPSA21904_Once_Upon_A_Katamari.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA13197",
+      "title": "PPSA13197_Stellar_Blade",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA13197_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA13197_Stellar_Blade.ffpfsc",
+          "url": "https://archive.org/download/PPSA13197_Stellar_Blade/PPSA13197_Stellar_Blade.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA02740",
+      "title": "PPSA02740_Judgment",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA02740_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA02740_Judgment.ffpfsc",
+          "url": "https://archive.org/download/PPSA02740_Judgment/PPSA02740_Judgment.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA19644",
+      "title": "PPSA19644_Farming_Simulator_25",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA19644_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA19644_Farming_Simulator_25.ffpfsc",
+          "url": "https://archive.org/download/PPSA19644_Farming_Simulator_25/PPSA19644_Farming_Simulator_25.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA17181",
+      "title": "PPSA17181_Luto",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA17181_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA17181_Luto.ffpfsc",
+          "url": "https://archive.org/download/PPSA17181_Luto/PPSA17181_Luto.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA15421",
+      "title": "PPSA15421_Until_Dawn",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA15421_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA15421_Until_Dawn.ffpfsc",
+          "url": "https://archive.org/download/PPSA15421_Until_Dawn/PPSA15421_Until_Dawn.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA06433",
+      "title": "PPSA06433_Like_a_Dragon",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA06433_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA06433_Like_a_Dragon.ffpfsc",
+          "url": "https://archive.org/download/PPSA06433_Like_a_Dragon/PPSA06433_Like_a_Dragon.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA02372",
+      "title": "PPSA02372_Evil_West",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA02372_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA02372_Evil_West.ffpfsc",
+          "url": "https://archive.org/download/PPSA02372_Evil_West/PPSA02372_Evil_West.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA03845",
+      "title": "PPSA03845_Dead_Space",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA03845_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA03845_Dead_Space.ffpfsc",
+          "url": "https://archive.org/download/PPSA03845_Dead_Space/PPSA03845_Dead_Space.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA07783",
+      "title": "PPSA07783_Star_Wars_Jedi_Survivor",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA07783_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA07783_Star_Wars_Jedi_Survivor.ffpfsc",
+          "url": "https://archive.org/download/PPSA07783_Star_Wars_Jedi_Survivor/PPSA07783_Star_Wars_Jedi_Survivor.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA07576",
+      "title": "PPSA07576_No_More_Heroes_3",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA07576_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA07576_No_More_Heroes_3.ffpfsc",
+          "url": "https://archive.org/download/PPSA07576_No_More_Heroes_3/PPSA07576_No_More_Heroes_3.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA03859",
+      "title": "PPSA03859_MechWarrior_5",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA03859_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA03859_MechWarrior_5.ffpfsc",
+          "url": "https://archive.org/download/PPSA03859_MechWarrior_5/PPSA03859_MechWarrior_5.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA24203",
+      "title": "PPSA24203_The_House_of_the_Dead_2",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA24203_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA24203_The_House_of_the_Dead_2.ffpfsc",
+          "url": "https://archive.org/download/PPSA24203_The_House_of_the_Dead_2/PPSA24203_The_House_of_the_Dead_2.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA21914",
+      "title": "PPSA21914_Undisputedv2",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA21914_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA21914_Undisputedv2.ffpfsc",
+          "url": "https://archive.org/download/PPSA21914_Undisputedv2/PPSA21914_Undisputedv2.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA31333",
+      "title": "PPSA31333_Yakuza_Kiwami_2",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA31333_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA31333_Yakuza_Kiwami_2.ffpfsc",
+          "url": "https://archive.org/download/PPSA31333_Yakuza_Kiwami_2/PPSA31333_Yakuza_Kiwami_2.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA31334",
+      "title": "PPSA31334_Yakuza_Kiwami",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA31334_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA31334_Yakuza_Kiwami.ffpfsc",
+          "url": "https://archive.org/download/PPSA31334_Yakuza_Kiwami/PPSA31334_Yakuza_Kiwami.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA04930",
+      "title": "PPSA04930_SnowRunner",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA04930_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA04930_SnowRunner.ffpfsc",
+          "url": "https://archive.org/download/PPSA04930_SnowRunner/PPSA04930_SnowRunner.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA01443",
+      "title": "PPSA01443_DMC5",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA01443_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA01443_DMC5.ffpfsc",
+          "url": "https://archive.org/download/PPSA01443_DMC5/PPSA01443_DMC5.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA03831",
+      "title": "PPSA03831_Sonic_Frontiers",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA03831_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA03831_Sonic_Frontiers.ffpfsc",
+          "url": "https://archive.org/download/PPSA03831_Sonic_Frontiers/PPSA03831_Sonic_Frontiers.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA21914",
+      "title": "PPSA21914_Undisputed_CE",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA21914_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA21914_Undisputed_CE.ffpfsc",
+          "url": "https://archive.org/download/PPSA21914_Undisputed_CE/PPSA21914_Undisputed_CE.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA03977",
+      "title": "PPSA03977_Witcher_3",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA03977_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA03977_Witcher_3.ffpfsc",
+          "url": "https://archive.org/download/PPSA03977_Witcher_3/PPSA03977_Witcher_3.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA02211",
+      "title": "PPSA02211_SCARLET_NEXUS",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA02211_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA02211_SCARLET_NEXUS.ffpfsc",
+          "url": "https://archive.org/download/PPSA02211_SCARLET_NEXUS/PPSA02211_SCARLET_NEXUS.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA17732",
+      "title": "PPSA17732_The_Precinct",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA17732_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA17732_The_Precinct.ffpfsc",
+          "url": "https://archive.org/download/PPSA17732_The_Precinct/PPSA17732_The_Precinct.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA01746",
+      "title": "PPSA01746_Kena",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA01746_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA01746_Kena.ffpfsc",
+          "url": "https://archive.org/download/PPSA01746_Kena/PPSA01746_Kena.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA03233",
+      "title": "PPSA03233_Stranger_of_Paradise",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA03233_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA03233_Stranger_of_Paradise.ffpfsc",
+          "url": "https://archive.org/download/PPSA03233_Stranger_of_Paradise/PPSA03233_Stranger_of_Paradise.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA02632",
+      "title": "PPSA02632_SF6",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA02632_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA02632_SF6.ffpfsc",
+          "url": "https://archive.org/download/PPSA02632_SF6/PPSA02632_SF6.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA03847",
+      "title": "PPSA03847_Assetto_Corsa",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA03847_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA03847_Assetto_Corsa.ffpfsc",
+          "url": "https://archive.org/download/PPSA03847_Assetto_Corsa/PPSA03847_Assetto_Corsa.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA03686",
+      "title": "PPSA03686_Art_of_Rally",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA03686_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA03686_Art_of_Rally.ffpfsc",
+          "url": "https://archive.org/download/PPSA03686_Art_of_Rally/PPSA03686_Art_of_Rally.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA04264",
+      "title": "PPSA04264_GTAV",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA04264_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA04264_GTAV.ffpfsc",
+          "url": "https://archive.org/download/PPSA04264_GTAV/PPSA04264_GTAV.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA18463",
+      "title": "PPSA18463_Baldurs_Gate_3",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA18463_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA18463_Baldurs_Gate_3.ffpfsc",
+          "url": "https://archive.org/download/PPSA18463_Baldurs_Gate_3/PPSA18463_Baldurs_Gate_3.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA08587",
+      "title": "PPSA08587_Dragon_Ball_Xenoverse_2",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA08587_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA08587_Dragon_Ball_Xenoverse_2.ffpfsc",
+          "url": "https://archive.org/download/PPSA08587_Dragon_Ball_Xenoverse_2/PPSA08587_Dragon_Ball_Xenoverse_2.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA08427",
+      "title": "PPSA08427_Killing_Floor_3",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA08427_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA08427_Killing_Floor_3.ffpfsc",
+          "url": "https://archive.org/download/PPSA08427_Killing_Floor_3/PPSA08427_Killing_Floor_3.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA02225",
+      "title": "PPSA02225_GOT",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA02225_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA02225_GOT.ffpfsc",
+          "url": "https://archive.org/download/PPSA02225_GOT/PPSA02225_GOT.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA15246",
+      "title": "PPSA15246_Teardown",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA15246_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA15246_Teardown.ffpfsc",
+          "url": "https://archive.org/download/PPSA15246_Teardown/PPSA15246_Teardown.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA15572",
+      "title": "PPSA15572_SouthPark",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA15572_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA15572_SouthPark.ffpfsc",
+          "url": "https://archive.org/download/PPSA15572_SouthPark/PPSA15572_SouthPark.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA24179",
+      "title": "PPSA24179_Predator_Hunting_Grounds",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA24179_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA24179_Predator_Hunting_Grounds.ffpfsc",
+          "url": "https://archive.org/download/PPSA24179_Predator_Hunting_Grounds/PPSA24179_Predator_Hunting_Grounds.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA16033",
+      "title": "PPSA16033_The_Alters",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA16033_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA16033_The_Alters.ffpfsc",
+          "url": "https://archive.org/download/PPSA16033_The_Alters/PPSA16033_The_Alters.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA02182",
+      "title": "PPSA02182_Suicide_Squad",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA02182_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA02182_Suicide_Squad.ffpfsc",
+          "url": "https://archive.org/download/PPSA02182_Suicide_Squad/PPSA02182_Suicide_Squad.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA01649",
+      "title": "PPSA01649_CODMW3",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA01649_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA01649_CODMW3.ffpfsc",
+          "url": "https://archive.org/download/PPSA01649_CODMW3/PPSA01649_CODMW3.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA28465",
+      "title": "PPSA28465_Trails_FC",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA28465_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA28465_Trails_FC.ffpfsc",
+          "url": "https://archive.org/download/PPSA28465_Trails_FC/PPSA28465_Trails_FC.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA01390",
+      "title": "PPSA01390_Dragon_Age_The_Veilguard",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA01390_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA01390_Dragon_Age_The_Veilguard.ffpfsc",
+          "url": "https://archive.org/download/PPSA01390_Dragon_Age_The_Veilguard/PPSA01390_Dragon_Age_The_Veilguard.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA29343",
+      "title": "PPSA29343_Beast_of_Reincarnation_4xx",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA29343_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA29343_Beast_of_Reincarnation_4xx.ffpfsc",
+          "url": "https://archive.org/download/PPSA29343_Beast_of_Reincarnation_4xx/PPSA29343_Beast_of_Reincarnation_4xx.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA02384",
+      "title": "PPSA02384_Yakuza_Like_A_Dragon_Hero_Edition",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA02384_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA02384_Yakuza_Like_A_Dragon_Hero_Edition.ffpfsc",
+          "url": "https://archive.org/download/PPSA02384_Yakuza_Like_A_Dragon_Hero_Edition/PPSA02384_Yakuza_Like_A_Dragon_Hero_Edition.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA04057",
+      "title": "PPSA04057_Ghostbusters_Spirits_Unleashed",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA04057_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA04057_Ghostbusters_Spirits_Unleashed.ffpfsc",
+          "url": "https://archive.org/download/PPSA04057_Ghostbusters_Spirits_Unleashed/PPSA04057_Ghostbusters_Spirits_Unleashed.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA10112",
+      "title": "PPSA10112_SILENT_HILL_The_Short_Message",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA10112_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA10112_SILENT_HILL_The_Short_Message.ffpfsc",
+          "url": "https://archive.org/download/PPSA10112_SILENT_HILL_The_Short_Message/PPSA10112_SILENT_HILL_The_Short_Message.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA29343",
+      "title": "PPSA29343_Beast_of_Reincarnation",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA29343_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA29343_Beast_of_Reincarnation.ffpfsc",
+          "url": "https://archive.org/download/PPSA29343_Beast_of_Reincarnation/PPSA29343_Beast_of_Reincarnation.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA07230",
+      "title": "PPSA07230_AC_Mirage",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA07230_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA07230_AC_Mirage.ffpfsc",
+          "url": "https://archive.org/download/PPSA07230_AC_Mirage/PPSA07230_AC_Mirage.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA03500",
+      "title": "PPSA03500_New_Tales_from_the_Borderlands",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA03500_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA03500_New_Tales_from_the_Borderlands.ffpfsc",
+          "url": "https://archive.org/download/PPSA03500_New_Tales_from_the_Borderlands/PPSA03500_New_Tales_from_the_Borderlands.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA05521",
+      "title": "PPSA05521_PAW_Patrol_Grand_Prix",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA05521_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA05521_PAW_Patrol_Grand_Prix.ffpfsc",
+          "url": "https://archive.org/download/PPSA05521_PAW_Patrol_Grand_Prix/PPSA05521_PAW_Patrol_Grand_Prix.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA27360",
+      "title": "PPSA27360_EA_Sports_FC_26",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA27360_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA27360_EA_Sports_FC_26.ffpfsc",
+          "url": "https://archive.org/download/PPSA27360_EA_Sports_FC_26/PPSA27360_EA_Sports_FC_26.ffpfsc"
+        }
+      ]
+    },
+    {
+      "titleId": "PPSA02384",
+      "title": "PPSA02384_Yakuza_Like_A_Dragon",
+      "version": "1.00",
+      "posterUrl": "https://store.playstation.com/store/api/chihiro/00_09_000/titlecontainer/SE/en/999/PPSA02384_00/image?w=800&h=800",
+      "description": "",
+      "downloadLinks": [
+        {
+          "name": "PPSA02384_Yakuza_Like_A_Dragon.ffpfsc",
+          "url": "https://archive.org/download/PPSA02384_Yakuza_Like_A_Dragon/PPSA02384_Yakuza_Like_A_Dragon.ffpfsc"
+        }
+      ]
+    }
+  ]
+}
