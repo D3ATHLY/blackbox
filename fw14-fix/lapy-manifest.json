@@ -1,0 +1,19 @@
+{
+  "build_id": "182ff38a16ccc1c241c457d33dc287bf9c7b911c7512b1545d46ed2f32c1f51c",
+  "console_validated": false,
+  "elf_sha256": "932476906b0262fef1648f2f9ad445a5d9045ab078dc5526308906933ea85549",
+  "features": [
+    "root_layout_probe_retry"
+  ],
+  "firmware": "SDK-supported, runtime layout check required",
+  "max_requests": 1,
+  "mode": "elf-helper",
+  "protocol_sha256": "bb02c4aa814eaba7a7a423a31b29ff41f786212c2953678cf29434e85fa0f869",
+  "require_client_result": false,
+  "schema": "lapy-owned-build/1",
+  "service": false,
+  "target_title": "PPSA11453",
+  "validated_firmware": [
+    "12.02"
+  ]
+}
