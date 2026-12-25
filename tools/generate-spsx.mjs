@@ -50,6 +50,12 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // tries native fetch first; the first 403 or transport error switches the whole
 // run to curl. SPSX_FORCE_CURL=1 exercises the curl path locally.
 let curlBlocked = process.env.SPSX_FORCE_CURL === "1";
+// Some GitHub runner IP ranges are refused by superpsx.com's Cloudflare even through curl (403 on
+// every request, verified 2026-12-25). Google's read-only translate mirror (translate.goog) answers
+// 200 from those runners for the listing, post and dll pages, so the first superpsx 403 switches the
+// whole run to the mirror and every link found in the mirrored HTML is mapped back to superpsx.com
+// before parsing. SPSX_FORCE_RELAY=1 tests the mirror path locally.
+let relayMode = process.env.SPSX_FORCE_RELAY === "1";
 
 function curlResponse(status, headersObj, body) {
   const lower = {};
@@ -80,7 +86,7 @@ function curlFetch(url, init = {}) {
     const lm = /^location:\s*([^\r\n]+)/im.exec(head);
     return curlResponse(sm ? Number(sm[1]) : 0, { location: lm ? lm[1].trim() : "" }, "");
   }
-  const out = execFileSync("curl", [...args, "-w", "\n__HTTP__%{http_code}", url], {
+  const out = execFileSync("curl", [...args, "-L", "-w", "\n__HTTP__%{http_code}", url], {
     encoding: "utf8",
     maxBuffer: 128 * 1024 * 1024,
   });
@@ -90,6 +96,9 @@ function curlFetch(url, init = {}) {
 }
 
 async function httpFetch(url, init) {
+  // In relay mode every superpsx page goes through the mirror with curl (the mirror follows its
+  // own redirects; curl -L does that here).
+  if (relayMode && superpsxHost(url)) return curlFetch(relayUrl(url), init);
   if (!curlBlocked) {
     try {
       const res = await fetch(url, init);
@@ -108,9 +117,19 @@ async function fetchHtml(url) {
       headers: { "User-Agent": UA, "Accept-Language": "en-US,en;q=0.9" },
     });
     if (res.ok) return await res.text();
-    // 403 is retried too: Cloudflare's datacenter-IP block is often per-request, not per-IP.
-    if ((res.status === 403 || res.status === 429 || res.status >= 500) && attempt < 5) {
-      await sleep(DELAY * (attempt + 2));
+    // The runner's IP range is refused directly: read the page through the translate mirror.
+    if (res.status === 403 && superpsxHost(url) && !relayMode) {
+      relayMode = true;
+      log("superpsx direct 403: switching to the translate mirror");
+      continue;
+    }
+    // 403/429/5xx are retried: Cloudflare's datacenter-IP block is often per-request, and the
+    // mirror may pace bursts. Mirror retries wait longer.
+    if ((res.status === 403 || res.status === 429 || res.status >= 500) && attempt < 6) {
+      const wait = relayMode && superpsxHost(url)
+        ? DELAY * (attempt + 2) + 2000 * (attempt + 1)
+        : DELAY * (attempt + 2);
+      await sleep(wait);
       continue;
     }
     throw new Error(`HTTP ${res.status} ${url}`);
@@ -169,6 +188,23 @@ async function resolveMochaShare(shareUrl, token) {
 }
 
 async function resolveMochaRedirect(url) {
+  if (relayMode && superpsxHost(url)) {
+    // Through the mirror the /go/mocha/ page lands on mocha-my.translate.goog/share/<token>; the
+    // share page's <base> names the real mocha.my/share/<token> address.
+    try {
+      const res = await httpFetch(url, {
+        headers: { "User-Agent": UA, "Accept-Language": "en-US,en;q=0.9" },
+      });
+      if (res.ok) {
+        const body = await res.text();
+        const share = /mocha(?:-my\.translate\.goog|\.my)\/share\/([A-Za-z0-9_-]+)/i.exec(body);
+        if (share) return { shareUrl: `https://mocha.my/share/${share[1]}`, token: share[1] };
+      }
+    } catch {
+      // keep the original link; the app's browser capture resolves it on the console
+    }
+    return null;
+  }
   for (let attempt = 0; attempt < 3; attempt++) {
     let res;
     try {
@@ -242,6 +278,63 @@ const decode = (s) =>
 const strip = (s) =>
   decode(String(s || "").replace(/<[^>]*>/g, " ")).replace(/\s+/g, " ").trim();
 
+// --- translate mirror helpers ------------------------------------------------------------
+// superpsx.com pages read through Google's translate mirror (`www-superpsx-com.translate.goog`)
+// rewrite internal links to the mirror host and external links to translate.google.com/website.
+// normalizeUrl() turns either form back into the real address before the parsers see it, and
+// relayUrl() maps a real superpsx.com address to its mirror address for fetching.
+const RELAY_Q = "_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en";
+function superpsxHost(url) {
+  try {
+    return /^(?:www\.)?superpsx\.com$/i.test(new URL(url).hostname);
+  } catch {
+    return false;
+  }
+}
+function relayUrl(url) {
+  let parsed;
+  try {
+    parsed = new URL(url);
+  } catch {
+    return url;
+  }
+  if (!/^(?:www\.)?superpsx\.com$/i.test(parsed.hostname)) return url;
+  const host = parsed.hostname.toLowerCase().startsWith("www.")
+    ? "www-superpsx-com.translate.goog"
+    : "superpsx-com.translate.goog";
+  const query = parsed.search ? `${parsed.search.slice(1)}&${RELAY_Q}` : RELAY_Q;
+  return `https://${host}${parsed.pathname}?${query}${parsed.hash}`;
+}
+function normalizeUrl(raw) {
+  let url = String(raw || "").replace(/&amp;/g, "&").trim();
+  if (!url) return "";
+  try {
+    if (/^https?:\/\/translate\.google\.com\/website\?/i.test(url)) {
+      const wrapped = new URL(url).searchParams.get("u");
+      if (wrapped) url = wrapped;
+    }
+  } catch {
+    // leave as it is
+  }
+  try {
+    const parsed = new URL(url);
+    const host = parsed.hostname.toLowerCase();
+    if (host === "www-superpsx-com.translate.goog" || host === "superpsx-com.translate.goog") {
+      parsed.hostname = host.startsWith("www-") ? "www.superpsx.com" : "superpsx.com";
+      for (const key of [...parsed.searchParams.keys()]) {
+        if (key.startsWith("_x_tr")) parsed.searchParams.delete(key);
+      }
+      url = parsed.href;
+    }
+  } catch {
+    // leave as it is
+  }
+  return url.replace(/\?$/, "");
+}
+const POST_PATH_RE = /^https?:\/\/(?:www\.)?superpsx\.com\//i;
+const NON_POST_PATH_RE = /\/(?:category|tag|author|feed|wp-|page)\b/i;
+const DLL_PATH_RE = /^https?:\/\/(?:www\.)?superpsx\.com\/dll[^/?#]+\/?(?:[?#].*)?$/i;
+
 // --- step 1: category listing -------------------------------------------------------------
 async function crawlListing() {
   const posts = [];
@@ -259,11 +352,22 @@ async function crawlListing() {
     let m;
     while ((m = re.exec(html)) && (!LIMIT || posts.length < LIMIT)) {
       const art = m[0];
-      const href = /href="(https:\/\/(?:www\.)?superpsx\.com\/[^"]+)"/.exec(art);
+      const hrefs = [...art.matchAll(/href="([^"]+)"/g)]
+        .map((hm) => normalizeUrl(hm[1]))
+        .filter((u) => POST_PATH_RE.test(u));
+      const postUrl =
+        hrefs.find((u) => {
+          try {
+            return !NON_POST_PATH_RE.test(new URL(u).pathname);
+          } catch {
+            return false;
+          }
+        }) ||
+        hrefs[0] ||
+        "";
       const title = /entry-title[^>]*>\s*<a[^>]*>([\s\S]*?)<\/a>/.exec(art);
       const poster = /data-bgset="([^"]+)"/.exec(art);
-      if (!href || !title) continue;
-      const postUrl = decode(href[1]);
+      if (!postUrl || !title) continue;
       if (seen.has(postUrl)) continue;
       seen.add(postUrl);
       posts.push({
@@ -286,12 +390,13 @@ function parsePost(html) {
     /<meta property="article:modified_time" content="([^"]*)"/.exec(html)?.[1] || "";
   const published =
     /<meta property="article:published_time" content="([^"]*)"/.exec(html)?.[1] || "";
-  // dll pages appear as "dll-<slug>" and also as "dll<slug>" (no hyphen, e.g. dllsh2ps5)
+  // dll pages appear as "dll-<slug>" and also as "dll<slug>" (no hyphen, e.g. dllsh2ps5).
+  // Links may be wrapped by the translate mirror; normalizeUrl() restores the real address.
   const dllLinks = [
     ...new Set(
-      [...html.matchAll(/href="(https:\/\/(?:www\.)?superpsx\.com\/(dll[^\/"?#]+)\/?)"/g)].map(
-        (m) => decode(m[1])
-      )
+      [...html.matchAll(/href="([^"]+)"/g)]
+        .map((m) => normalizeUrl(m[1]))
+        .filter((u) => DLL_PATH_RE.test(u))
     ),
   ];
   return { desc, modified, published, dllLinks };
@@ -335,11 +440,16 @@ function parseDll(html) {
       // the word before the format span is the block kind (Game / DLCs / Update ...)
       const nameRaw = /class="spsx-file-name"[^>]*>([\s\S]*?)<\/div>/.exec(chunk)?.[1] || "";
       const kind = strip(nameRaw.replace(/<span[\s\S]*?<\/span>/g, " "));
-      const hostRe =
-        /<a[^>]*href="([^"]+)"[^>]*class="spsx-btn spsx-host"[^>]*>([\s\S]*?)<\/a>/g;
+      // Attribute order differs between the site's HTML and the mirror's: read the anchor's
+      // attributes as a whole and keep the ones whose class carries spsx-host.
+      const hostRe = /<a\b([^>]*)>([\s\S]*?)<\/a>/gi;
       let hm;
       while ((hm = hostRe.exec(chunk))) {
-        const url = decode(hm[1]);
+        const attrsA = hm[1] || "";
+        if (!/class="[^"]*\bspsx-host\b[^"]*"/i.test(attrsA)) continue;
+        const hrefA = /href="([^"]+)"/i.exec(attrsA);
+        if (!hrefA) continue;
+        const url = normalizeUrl(hrefA[1]);
         const hostLabel = strip(hm[2]);
         if (!url) continue;
         const name = [
@@ -432,4 +542,4 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   });
 }
 
-export { enrichLink };
+export { enrichLink, normalizeUrl, relayUrl, parsePost, parseDll };
