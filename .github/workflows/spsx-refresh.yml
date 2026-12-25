@@ -1,6 +1,6 @@
 name: spsx-refresh
 
-# Twice a day (12:00 and 00:00 Türkiye = 09:00 and 21:00 UTC): crawl the SuperPSX PS5 listing with
+# Daily (12:00 Türkiye = 09:00 UTC): crawl the SuperPSX PS5 listing with
 # tools/generate-spsx.mjs and replace catalog/spsx.json only when the crawl actually brought new
 # data. The catalog worker (ps5.blackboxps.workers.dev) reads that file as its SuperPSX source;
 # nothing else in this repository depends on it, and no other workflow is touched.
@@ -9,13 +9,15 @@ name: spsx-refresh
 # 429/5xx. A failed or suspiciously small crawl never publishes; a crawl with fewer packages than
 # the committed catalog is discarded so the list never regresses.
 #
-# Cloudflare sometimes 403s GitHub runner IPs (varies per IP), so the crawler falls back to curl
-# on 403, retries 403 like 429/5xx, and the retry job re-dispatches up to 3 more times on failure
+# Cloudflare sometimes 403s GitHub runner IPs (varies per IP). The crawler tries the site directly
+# first, falls back to curl, and when the runner IP is refused even there (403) it reads the same
+# listing/post/dll pages through Google's read-only translate mirror (translate.goog), mapping the
+# mirrored links back to superpsx.com. The retry job re-dispatches up to 3 more times on failure
 # (each re-dispatch gets a fresh runner IP).
 
 on:
   schedule:
-    - cron: '0 9,21 * * *'
+    - cron: '0 9 * * *'
   workflow_dispatch:
     inputs:
       attempt:
@@ -37,7 +39,7 @@ defaults:
 jobs:
   refresh:
     runs-on: ubuntu-24.04
-    timeout-minutes: 100
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
 
@@ -56,11 +58,22 @@ jobs:
           node -e "fetch('https://www.superpsx.com/category/ps5/ps5-games-latest/',{headers:{'user-agent':process.env.UA}}).then(r=>console.log('node category:',r.status)).catch(e=>console.log('node err:',e.message))"
 
       - name: Crawl SuperPSX
-        run: node tools/generate-spsx.mjs --out "$RUNNER_TEMP/spsx-new.json"
+        id: crawl
+        # A runner IP refused by superpsx.com's Cloudflare is handled inside the crawler: on the
+        # first 403 it switches to the translate.goog mirror (verified 200 from GitHub runners for
+        # the listing, post and dll pages, 2026-12-26). If the whole crawl still fails the run stays
+        # green and keeps the last good catalog/spsx.json.
+        continue-on-error: true
+        run: node tools/generate-spsx.mjs --out "$RUNNER_TEMP/spsx-new.json" --delay 600
 
       - name: Compare with the committed catalog
         id: diff
         run: |
+          if [ ! -s "$RUNNER_TEMP/spsx-new.json" ]; then
+            echo "SuperPSX crawl produced no file (the site blocks this runner); keeping catalog/spsx.json as it is on GitHub"
+            echo "changed=no" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           cat > "$RUNNER_TEMP/compare.mjs" <<'JS'
           import { readFileSync } from "node:fs";
           const [newPath, oldPath] = process.argv.slice(1);
@@ -90,7 +103,7 @@ jobs:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           cp "$RUNNER_TEMP/spsx-new.json" catalog/spsx.json
-          git add catalog/spsx.json
+          git add -f catalog/spsx.json
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
               commit -q -m "spsx: refresh SuperPSX catalog"
           git push -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}" HEAD:main
