@@ -76,7 +76,7 @@ jobs:
           fi
           cat > "$RUNNER_TEMP/compare.mjs" <<'JS'
           import { readFileSync } from "node:fs";
-          const [newPath, oldPath] = process.argv.slice(1);
+          const [newPath, oldPath] = process.argv.slice(2);
           const load = (p) => { try { return JSON.parse(readFileSync(p, "utf8")); } catch { return null; } };
           const fresh = load(newPath);
           const old = load(oldPath);
