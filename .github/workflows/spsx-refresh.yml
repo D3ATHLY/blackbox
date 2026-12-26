@@ -39,7 +39,7 @@ defaults:
 jobs:
   refresh:
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
 
@@ -64,7 +64,7 @@ jobs:
         # the listing, post and dll pages, 2026-12-26). If the whole crawl still fails the run stays
         # green and keeps the last good catalog/spsx.json.
         continue-on-error: true
-        run: node tools/generate-spsx.mjs --out "$RUNNER_TEMP/spsx-new.json" --delay 600
+        run: node tools/generate-spsx.mjs --out "$RUNNER_TEMP/spsx-new.json" --delay 300
 
       - name: Compare with the committed catalog
         id: diff
