@@ -1,0 +1,60 @@
+name: catalog-backup
+
+# Every night at 00:00 Türkiye time (21:00 UTC): read the live catalog from the worker, write the
+# whole thing as one JSON (catalog + publisher layer), send it to the owner as a Telegram document
+# through the report bot, and keep the copy on our R2 bucket (catalog/catalog-backup.json). If the
+# worker or the sites behind it ever go down, this object is what the store is restored from.
+#
+# Secrets: TELEGRAM_BOT_TOKEN (the same bot the app reports to), BB_R2_PUT_KEY (R2 text upload).
+# Without TELEGRAM_BOT_TOKEN the Telegram step is skipped; the R2 copy is still written.
+
+on:
+  schedule:
+    - cron: '0 21 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: catalog-backup
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  backup:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Read the live catalog and send it to Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          set -e
+          mkdir -p "$RUNNER_TEMP/backup"
+          node tools/catalog-backup.mjs --out "$RUNNER_TEMP/backup/catalog-backup.json"
+          ls -l "$RUNNER_TEMP/backup/catalog-backup.json"
+
+      - name: Keep the backup on R2
+        env:
+          BB_PUT_KEY: ${{ secrets.BB_R2_PUT_KEY }}
+        run: |
+          set -e
+          python3 - "$RUNNER_TEMP/backup/catalog-backup.json" <<'PY'
+          import json, os, sys, urllib.request
+          body = open(sys.argv[1], encoding="utf-8").read()
+          data = json.dumps({"key": "catalog/catalog-backup.json", "body": body}).encode()
+          req = urllib.request.Request("https://ps5.blackboxps.com/api/r2copy?op=put", data=data, method="POST",
+                                       headers={"Content-Type": "application/json", "x-bb-copy": os.environ["BB_PUT_KEY"]})
+          print(urllib.request.urlopen(req, timeout=180).read().decode())
+          PY
+          echo "kept catalog/catalog-backup.json on R2"

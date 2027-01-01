@@ -1,0 +1,8 @@
+# Generated catalog data is produced at build time from the catalog source and is not tracked here.
+# It is served at runtime from our R2 bucket (catalog/, releases/).
+native/data/catalog.js
+native/data/releases/
+native/data/pages/
+native/data/source-info.js
+catalog/
+*.exfat

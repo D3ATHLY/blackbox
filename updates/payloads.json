@@ -1,0 +1,16 @@
+{
+  "minimumVersion": "1.0.8",
+  "payloads": [
+    {
+      "filename": "blackbox.elf",
+      "version": "1.12.5",
+      "url": "https://github.com/d3athly/blackbox/releases/download/1.12.5/blackbox.elf",
+      "checksum": "c99c154b0b141e9a845f3029f7e905644958104ff3ed93911c38a458344f3e3f"
+    }
+  ],
+  "ffpkg": {
+    "version": "1.12.5",
+    "url": "https://github.com/d3athly/blackbox/releases/download/1.12.5/PPSA01453.ffpkg",
+    "checksum": "88be05cdd51288ef7e152b82a8166485726ef5479aa5bb782a88d109fe571f9b"
+  }
+}

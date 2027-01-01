@@ -1,0 +1,138 @@
+name: spsx-refresh
+
+# Daily (12:00 Türkiye = 09:00 UTC): crawl the SuperPSX PS5 listing with
+# tools/generate-spsx.mjs and upload it to our R2 bucket (catalog/spsx.json) only when the crawl
+# actually brought new data. The catalog worker reads that object as its SuperPSX source; GitHub
+# no longer stores the link-bearing catalog (2027-01-01).
+#
+# Safety: the crawler uses a browser User-Agent, waits ~1.3 s between pages and backs off on
+# 429/5xx. A failed or suspiciously small crawl never publishes; a crawl with fewer packages than
+# the committed catalog is discarded so the list never regresses.
+#
+# Cloudflare sometimes 403s GitHub runner IPs (varies per IP). The crawler tries the site directly
+# first, falls back to curl, and when the runner IP is refused even there (403) it reads the same
+# listing/post/dll pages through Google's read-only translate mirror (translate.goog), mapping the
+# mirrored links back to superpsx.com. The retry job re-dispatches up to 3 more times on failure
+# (each re-dispatch gets a fresh runner IP).
+
+on:
+  schedule:
+    - cron: '0 9 * * *'
+  workflow_dispatch:
+    inputs:
+      attempt:
+        description: 'Retry attempt number (0 = first attempt)'
+        required: false
+        default: '0'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: spsx-refresh
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  refresh:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Read the current catalog from R2
+        continue-on-error: true
+        run: curl -fsS --max-time 60 -A "BlackBox-Catalog" "https://dl.blackboxps.com/catalog/spsx.json" -o "$RUNNER_TEMP/spsx-old.json" || true
+
+      - name: Probe network
+        continue-on-error: true
+        env:
+          UA: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36
+        run: |
+          echo "runner IP: $(curl -sS --max-time 20 https://api.ipify.org || echo '?')"
+          curl -sS --max-time 30 -A "$UA" -o /dev/null -w "curl home: %{http_code}\n" "https://www.superpsx.com/" || echo "curl home exit $?"
+          curl -sS --max-time 30 -A "$UA" -o /dev/null -w "curl category: %{http_code}\n" "https://www.superpsx.com/category/ps5/ps5-games-latest/" || echo "curl category exit $?"
+          node -e "fetch('https://www.superpsx.com/category/ps5/ps5-games-latest/',{headers:{'user-agent':process.env.UA}}).then(r=>console.log('node category:',r.status)).catch(e=>console.log('node err:',e.message))"
+
+      - name: Crawl SuperPSX
+        id: crawl
+        # A runner IP refused by superpsx.com's Cloudflare is handled inside the crawler: on the
+        # first 403 it switches to the translate.goog mirror (verified 200 from GitHub runners for
+        # the listing, post and dll pages, 2026-12-26). If the whole crawl still fails the run stays
+        # green and keeps the last good catalog/spsx.json.
+        continue-on-error: true
+        run: node tools/generate-spsx.mjs --out "$RUNNER_TEMP/spsx-new.json" --delay 300
+
+      - name: Compare with the current R2 catalog
+        id: diff
+        run: |
+          if [ ! -s "$RUNNER_TEMP/spsx-new.json" ]; then
+            echo "SuperPSX crawl produced no file (the site blocks this runner); keeping the R2 catalog/spsx.json as it is"
+            echo "changed=no" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          cat > "$RUNNER_TEMP/compare.mjs" <<'JS'
+          import { readFileSync } from "node:fs";
+          const [newPath, oldPath] = process.argv.slice(2);
+          const load = (p) => { try { return JSON.parse(readFileSync(p, "utf8")); } catch { return null; } };
+          const fresh = load(newPath);
+          const old = load(oldPath);
+          if (!fresh || !Array.isArray(fresh.packages) || fresh.packages.length < 100) {
+            console.error("crawl looks broken: " + (fresh ? fresh.packages.length + " packages" : "no output file"));
+            process.exit(1);
+          }
+          if (!old) { console.log("yes"); process.exit(0); }
+          const strip = (d) => JSON.stringify({ ...d, generatedAt: null });
+          const same = strip(fresh) === strip(old);
+          const regression = fresh.packages.length < (old.packages || []).length;
+          if (!same && regression) {
+            console.error("fresh crawl has fewer packages than committed (" + fresh.packages.length + " < " + old.packages.length + "); keeping the committed catalog");
+          }
+          console.log(!same && !regression ? "yes" : "no");
+          JS
+          changed=$(node "$RUNNER_TEMP/compare.mjs" "$RUNNER_TEMP/spsx-new.json" "$RUNNER_TEMP/spsx-old.json")
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
+          echo "catalog changed: $changed"
+
+      - name: Publish to R2 if changed
+        if: steps.diff.outputs.changed == 'yes'
+        env:
+          BB_PUT_KEY: ${{ secrets.BB_R2_PUT_KEY }}
+        run: |
+          python3 - "$RUNNER_TEMP/spsx-new.json" <<'PY'
+          import json, os, sys, urllib.request
+          body = open(sys.argv[1], encoding="utf-8").read()
+          data = json.dumps({"key": "catalog/spsx.json", "body": body}).encode()
+          req = urllib.request.Request("https://ps5.blackboxps.com/api/r2copy?op=put", data=data, method="POST",
+                                       headers={"Content-Type": "application/json", "x-bb-copy": os.environ["BB_PUT_KEY"]})
+          print(urllib.request.urlopen(req, timeout=180).read().decode())
+          PY
+          echo "published catalog/spsx.json to R2"
+
+  retry:
+    if: failure()
+    needs: refresh
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Re-dispatch on failure
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ATTEMPT: ${{ github.event.inputs.attempt || '0' }}
+        run: |
+          echo "refresh failed (attempt $ATTEMPT)"
+          if [ "$ATTEMPT" -lt 3 ]; then
+            gh workflow run spsx-refresh.yml -R "${{ github.repository }}" -f "attempt=$((ATTEMPT + 1))"
+            echo "re-dispatched (attempt $((ATTEMPT + 1)))"
+          else
+            echo "no more retries"
+          fi
