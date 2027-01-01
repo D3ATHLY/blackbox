@@ -111,7 +111,7 @@ jobs:
           body = open(sys.argv[1], encoding="utf-8").read()
           data = json.dumps({"key": "catalog/spsx.json", "body": body}).encode()
           req = urllib.request.Request("https://ps5.blackboxps.com/api/r2copy?op=put", data=data, method="POST",
-                                       headers={"Content-Type": "application/json", "x-bb-copy": os.environ["BB_PUT_KEY"]})
+                                       headers={"Content-Type": "application/json", "x-bb-copy": os.environ["BB_PUT_KEY"], "User-Agent": "BlackBox-R2Put/1.0"})
           print(urllib.request.urlopen(req, timeout=180).read().decode())
           PY
           echo "published catalog/spsx.json to R2"
